@@ -2,6 +2,12 @@ import { createServer } from "http";
 import next from "next";
 import { Server as SocketIOServer } from "socket.io";
 
+// Set NODE_ENV here instead of an inline env var in the npm script, so
+// `npm run start` works cross-platform (Windows cmd doesn't support
+// `NODE_ENV=production tsx ...`). Must run before any other module reads it.
+Object.assign(process.env, {
+  NODE_ENV: process.env.NODE_ENV || "production",
+});
 const dev = process.env.NODE_ENV !== "production";
 const hostname = "localhost";
 const port = parseInt(process.env.PORT || "3000", 10);
